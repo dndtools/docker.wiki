@@ -35,6 +35,7 @@ You can then set up sftp access by using apt-get commands for adding the package
 Now you have a docker container that can access the files, without needing the actual webserver to be running.
 
 Next up lets get dndtools webserver to start each time you start the boot2docker virtual machine. You can change the command anyway you like, but I found this to be the easiest path to get it to work.
+
     docker run --restart=always -p 8000:8000 -it \
       --name="dnddata" \
       --volumes-from dndsftp \
@@ -45,6 +46,7 @@ You can also ssh into this docker using:
 `docker exec -it dndtools bash`
 
 Change admin password (since all pwds are blanked)
+
     python manage.py shell
     >>> from django.contrib.auth.models import User
     >>> users = User.objects.all()
@@ -62,7 +64,7 @@ If you have trouble logging in and need to do some queries on the user data, pyt
     >>> user.username
 
 prints the username of the selected user
-more examples
-https://docs.djangoproject.com/en/1.7/topics/auth/default/
+
+More examples: https://docs.djangoproject.com/en/1.7/topics/auth/default/
 
 
